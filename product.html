@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>deathmerried</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" href="style.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background-color: #0a0302; font-family: 'Cormorant Garamond', serif; color: #e2dcd8; line-height: 1.4; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+        .header { display: flex; justify-content: space-between; align-items: baseline; padding: 1rem 2rem; border-bottom: 1px solid rgba(134,119,111,0.3); background-color: #0a0302; }
+        .logo a { font-size: 1.8rem; text-decoration: none; color: #c7b7ae; letter-spacing: 3px; }
+        .back-link { color: #b7a69c; text-decoration: none; font-size: 1.2rem; transition: 0.2s; }
+        .back-link:hover { color: #e6cfc2; }
+        .product-detail { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin: 2rem 0; }
+        .gallery { display: flex; flex-direction: column; gap: 1rem; }
+        .main-image { width: 100%; border: 1px solid #5e4238; background: #1f110c; }
+        .thumbnails { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+        .thumbnail { width: 80px; height: 80px; object-fit: cover; cursor: pointer; border: 1px solid #6a4c40; transition: 0.2s; }
+        .thumbnail:hover { border-color: #c9aa98; }
+        .info { display: flex; flex-direction: column; gap: 1.2rem; }
+        .product-name { font-size: 2.5rem; font-weight: 300; color: #e2cfc4; }
+        .product-price { font-size: 2rem; color: #bb9f90; }
+        .sizes { display: flex; gap: 1rem; flex-wrap: wrap; margin: 0.5rem 0; }
+        .size-btn { background: transparent; border: 1px solid #6b5044; padding: 0.5rem 1.5rem; font-family: inherit; font-size: 1.2rem; color: #e2cfc4; cursor: pointer; transition: 0.2s; }
+        .size-btn:hover, .size-btn.active { background: #4e2f24; border-color: #cba28b; }
+        .buy-card { margin-top: 1.5rem; border-top: 1px solid #5e3f33; padding-top: 1.5rem; display: none; }
+        .buy-card.visible { display: block; }
+        .mini-card { background: #120805; border: 1px solid #8f7366; padding: 1rem; display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap; }
+        .mini-card-img { width: 100px; height: 120px; object-fit: cover; }
+        .mini-card-info { flex: 1; }
+        .mini-card-title { font-size: 1.3rem; font-weight: 400; }
+        .mini-card-size { font-size: 0.9rem; color: #bb9f90; margin: 0.2rem 0; }
+        .buy-btn { background: #2d1912; border: 1px solid #93735f; padding: 0.5rem 1.5rem; font-family: inherit; font-size: 1rem; color: #f0e0d6; cursor: pointer; transition: 0.2s; }
+        .buy-btn:hover { background: #4e2f24; }
+        .description { margin-top: 1rem; font-size: 1rem; line-height: 1.5; color: #cfbcb1; font-family: 'baskerville'; border-top: 1px solid #33221c; padding-top: 1.5rem; }
+        .footer { text-align: center; padding: 2rem; font-size: 0.85rem; color: #8c7569; border-top: 1px solid #33221c; margin-top: 2rem; }
+        @media (max-width: 700px) {
+            .product-detail { grid-template-columns: 1fr; }
+            .mini-card { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+<header class="header">
+    <div class="logo"><a href="index.html">death · merried</a></div>
+    <a href="index.html" class="back-link">← back to catalog</a>
+</header>
+
+<div class="container" id="productContainer">
+    <div style="text-align: center; padding: 3rem;">Загрузка...</div>
+</div>
+
+<footer class="footer">
+    <p>© deathmerried · gothic fashion house</p>
+</footer>
+
+<script>
+    const products = [
+        { id: 1,
+         name: "vicountess paradise ostrich jacket",
+        price: 3170,
+        image: "https://static.tildacdn.com/tild3739-3336-4536-b663-633930613339/__-2.png",
+        extraImages: ["https://static.tildacdn.com/tild3637-3837-4261-b331-616266653632/__-2.png", "https://static.tildacdn.com/tild6663-3363-4866-a261-663361646138/__.png"],
+        description: "A CROPPED JACKET MADE OF OSTRICH LEATHER. THE SLEEVES ARE MADE OF PIGSKIN SUEDE. ITALIAN ALUMINUM HARDWARE. THE JACKET LINING IS SILK.",
+        sizes: ["choose Ⅰ size (for 60-70 waist)", "choose Ⅱ size (for 70-80 waist)"] },
+
+        { id: 2,
+         name: "vicountess ostrich jacket",
+        price: 3170,
+        image: "https://static.tildacdn.com/tild3232-6266-4262-a664-353830366264/__.png",
+        extraImages: ["https://static.tildacdn.com/tild6163-6630-4734-b136-633561636539/__-2.png", "https://static.tildacdn.com/tild6333-6434-4630-b537-623536316134/__-2.png"],
+         description: "A CROPPED JACKET MADE OF OSTRICH LEATHER. THE SLEEVES ARE MADE OF PIGSKIN SUEDE. ITALIAN ALUMINUM HARDWARE. THE JACKET LINING IS SILK.",
+        sizes: ["choose Ⅰ size (for 60-70 waist)", "choose Ⅱ size (for 70-80 waist)"] },
+
+        { id: 3,
+         name: "edward black longsleeve",
+        price: 570,
+        image: "https://static.tildacdn.com/tild3237-6638-4365-b937-306635303062/___-2.png",
+        extraImages: ["https://static.tildacdn.com/tild6166-3532-4539-a334-363238663636/___-2.png", "https://static.tildacdn.com/tild6532-6133-4661-a230-343064666663/__.png"],
+        description: "A FITTED LONG-SLEEVE MADE OF HIGH-QUALITY,STRETCHY COTTON. THE GLOVES UNZIP AT THE WRIST, ALLOWING YOU TO ACCESS YOUR HANDS IF NEEDED.",
+        sizes: ["choose one size (for 60-70 waist)"] },
+        { id: 4,
+    
+         name: "edward bordo longsleeve",
+        price: 570,
+        image: "https://static.tildacdn.com/tild6531-6335-4137-a531-393366353864/___-2.png",
+        extraImages: ["https://static.tildacdn.com/tild6436-3161-4338-b133-306637333232/___-2.png", "https://static.tildacdn.com/tild3464-6234-4932-b064-383233353234/___.png"],
+         description: "A FITTED LONG-SLEEVE MADE OF HIGH-QUALITY,STRETCHY COTTON. THE GLOVES UNZIP AT THE WRIST, ALLOWING YOU TO ACCESS YOUR HANDS IF NEEDED",
+        sizes: ["choose one size (for 60-70 waist)"] },
+
+        { id: 5,
+         name: "nightmortan gray pants",
+        price: 390,
+        image: "https://static.tildacdn.com/tild3134-6464-4734-b730-353032636466/__.png",
+        extraImages: ["https://static.tildacdn.com/tild3365-3636-4438-a665-643235313462/___.png","https://static.tildacdn.com/tild3432-3639-4334-b639-656163373264/___.png"],
+        description: "VERY WIDE TROUSERS MADE OF THICK LIGHT GREY LINING. DOUBLE-LAYERED WITH AN INNER LINING. DEEP POCKETS IN THE FRONT AND A BELT WITH A TIGHT ELASTIC BAND. THE SEWN DOUBLE STRIPES STARTING FROM THE POCKETS GIVE THE PANTS INCREDIBLE VOLUME AND WIDTH. AN OUTER WHITE SEAM RUNS THROUGH THE CENTER OF THE LAMPS. HIGH-QUALITY TURKISH COTTON.",
+        sizes: ["choose I size (for 165-185 cm)","choose II size (for 165-185 cm)"] },
+
+        { id: 6,
+         name: "vicountess black pants",
+        price: 1015,
+        image: "https://static.tildacdn.com/tild6261-6532-4433-a565-623766653262/__black_-2.png",
+        extraImages: ["https://static.tildacdn.com/tild3735-3731-4434-a565-653235326131/____.png", "https://static.tildacdn.com/tild3037-3166-4537-a130-383965356666/infys_pfvif_jr_xthys.png"],
+        description: "THE TROUSERS ARE MADE OF CALFSKIN.THE UNIQUE FLARED CUT AT THE BOTTOM RETAINS ITSMAGNIFICENT SHAPE WHEN MOVING DUE TO THE SEWN FRAME",
+        sizes: ["(for 160-176 cm) choose I size for 80-85 belt girth 90-95 hips","(for 160-176 cm) choose II size for 85-90 belt girth 99-103 hips", "(for 160-176 cm) choose III size for 90-95 belt girth 103-107 hips", "(for 180-192 cm) choose IV size for 80-85 belt girth 90-95 hips", "(for 180-192 cm) choose V size for 85-90 belt girth 99-103 hips", "(for 180-192 cm) choose VI size for 90-95 belt girth 103-107 hips", "(for 194-200 cm) choose VII size for 80-85 belt girth 90-95 hips", "(for 194-200 cm) choose VIII size for 85-90 belt girth 99-103 hips", "(for 194-200 cm) choose IX size for 90-95 belt girth 103-107 hips"]},
+
+        { id: 7,
+         name: "nightmortan black pants",
+        price: 390,
+        image: "https://static.tildacdn.com/tild3030-6133-4939-b564-376336323861/___.png",
+        extraImages: ["https://static.tildacdn.com/tild3239-3438-4730-b132-626564643064/___.png", "https://static.tildacdn.com/tild3565-3061-4462-b862-613637343837/_.png"],
+        description: "VERY WIDE TROUSERS MADE OF THICK LIGHT GREY LINING. DOUBLE-LAYERED WITH AN INNER LINING. DEEP POCKETS IN THE FRONT AND A BELT WITH A TIGHT ELASTIC BAND. THE SEWN DOUBLE STRIPES STARTING FROM THE POCKETS GIVE THE PANTS INCREDIBLE VOLUME AND WIDTH. AN OUTER WHITE SEAM RUNS THROUGH THE CENTER OF THE LAMPS. HIGH-QUALITY TURKISH COTTON",
+        sizes: ["choose I size (for 165-180 cm)", "choose II size (for 180-200 cm)"] },
+
+        { id: 8, name: "nightmortan bordo pants",
+        price: 390,
+        image: "https://static.tildacdn.com/tild3233-6130-4963-b165-306538623930/___-2.png",
+        extraImages: ["https://static.tildacdn.com/tild3233-3264-4635-b033-646363376530/__.png", "https://static.tildacdn.com/tild3665-3132-4366-b834-323131393137/__.png"],
+        description: "VERY WIDE TROUSERS . DOUBLE-LAYERED, WITH AN INNER LINING. THE FRONT HAS DEEP POCKETS AND A BELT WITH A THICK ELASTIC BAND. DECORATIVE STRIPES STARTING FROM THE POCKETS. High-QUALITY COTTON.",
+        sizes: ["choose I size (for 165-180 cm)", "choose II size (for 180-200 cm)"] },
+        
+        { id: 9, name: "edward black handwear",
+        price: 150,
+        image: "https://static.tildacdn.com/tild6633-3739-4564-b732-616462386532/_.png",
+        extraImages: [],
+        description: "SHOULDER-LENGTH GLOVES WITH ELONGATED FINGERS MADE OF HIGH-QUALITY AND ELASTIC COTTON.",
+        sizes: ["Buy"] },
+        
+        { id: 10, name: "edward bordo handwear",
+        price: 150,
+        image: "https://static.tildacdn.com/tild6266-6564-4466-b635-656265633565/__.png",
+        extraImages: [],
+        description: "SHOULDER-LENGTH GLOVES WITH ELONGATED FINGERS MADE OF HIGH-QUALITY AND ELASTIC COTTON.",
+        sizes: ["Buy"] },
+
+        { id: 11, name: "edward white handwear",
+        price: 150,
+        image: "https://static.tildacdn.com/tild3562-3331-4933-b138-336562356261/_.png",
+        extraImages: [],
+        description: "SHOULDER-LENGTH GLOVES WITH ELONGATED FINGERS MADE OF HIGH-QUALITY AND ELASTIC COTTON.",
+        sizes: ["Buy"] },
+    {
+
+    id: 12,
+    name: "nightmortan exclusive",
+    price: 15000,
+    image: "https://static.tildacdn.com/tild3163-3333-4166-a362-393761336463/_qq_copy.png",
+    extraImages: ["https://static.tildacdn.com/tild3364-3636-4431-a436-323064353563/___copy.png"],
+    description: "",
+    sizes: ["Buy"]
+},
+{
+    id: 13,
+    name: "nightmortan jacket",
+    price: 2310,
+    image: "https://static.tildacdn.com/tild6234-3265-4131-a636-356664633836/__.png",
+    extraImages: ["https://static.tildacdn.com/tild3761-6331-4635-a337-313033393863/__.png", "https://static.tildacdn.com/tild3430-6166-4265-a134-623938646233/__.png"],
+    description: "A CROPPED JACKET WITH VERY WIDE AND VOLUMINOUS SHOULDERS. REMOVABLE TWO NATURAL DEER ANTLERS ARE SEWN ON THE BACK. ELASTIC ELONGATED SLEEVES. HIGH COLLAR, TWO HIDDEN POCKETS ON THE CHEST. THE MODEL IS FASTENED IN FRONT WITH A MATTE ZIPPER. INSULATED LINING. HIGH-QUALITY CALFSKIN SUEDE HAS A RAISED TEXTURE.",
+    sizes: ["Buy"]
+},
+{
+    id: 14,
+    name: "renaissance jacket",
+    price: 890,
+    image: "https://static.tildacdn.com/tild3038-6336-4535-a364-326131663337/photo.png",
+    extraImages: ["https://static.tildacdn.com/tild6635-6565-4438-b637-333166303032/photo.png", "https://static.tildacdn.com/tild6337-3439-4537-b931-366162303330/photo.png", "https://static.tildacdn.com/tild6266-3864-4436-b731-653930393166/photo.png"],
+    description: "A CROPPED, FITTED JACKET MADE OF CALFSKIN. LONG SLEEVES MADE OF HIGH-QUALITY ELASTIC COTTON. ITALIAN ALUMINUM HARDWARE. SILK LINING",
+    sizes: ["choose I size (for 60-70 waist)", "choose II (for 70-80 waist)"]
+},
+{
+    id: 15,
+    name: "nightmortan jacket",
+    price: 1650,
+    image: "https://static.tildacdn.com/tild6139-3130-4665-b631-333435636463/___.png",
+    extraImages: ["https://static.tildacdn.com/tild3064-6565-4532-a664-623461393963/___-2.png", "https://static.tildacdn.com/tild3163-3036-4561-a639-333937303034/___.png"],
+    description: "A CROPPED JACKET WITH A FORM-FITTING CUT WITH A VERY VOLUMINOUS UPPER AND SLEEVES. GRADIENT HAIR IS SEWN INTO THE BACK. ELONGATED CUFFS AND COLLAR,COMPLETELY COVERING THE FACE. WIDE ITALIAN ALUMINUM FITTINGS. THE CUFFS AND WAISTBAND ARE MADE OF THE SAME MATERIAL. THE DOUBLE INSULATED LINING ALLOWS YOU TO WEAR THE JACKET IN THE COLD SEASON. HIGH-QUALITY NATURAL CALFSKIN SUEDE.",
+    sizes: ["choose I size (for 60-70 waist)", "choose II (for 70-80 waist)"]
+},
+{
+    id: 16,
+    name: "nightmortan pants",
+    price: 1775,
+    image: "https://static.tildacdn.com/tild3333-6361-4437-b539-633963386431/___.png",
+    extraImages: ["https://static.tildacdn.com/tild3565-6166-4965-b535-616461336638/___.png", "https://static.tildacdn.com/tild3835-6664-4162-b130-616539333934/___.png"],
+    description: "FLARED SILHOUETTE TROUSERS WITH A WIDE FLARED BOTTOM DECORATED WITH 1000 SPIKES MADE OF CARBONIZED FABRIC. POINTED KNEE PADS WITH SOFT LEATHER TRIM INSIDE. THE PANTS HAVE TWO DEEP POCKETS IN THE FRONT AND AN ELASTIC BAND AT THE WAIST.THE HIGH-QUALITY FABRIC HAS AN EMBOSSED CHARCOAL TEXTURE.",
+    sizes: ["choose I size (for 165-180 cm)", "choose II size (for 180-200 cm)"]
+},
+{
+    id: 17,
+    name: "nightmortan jacket",
+    price: 1210,
+    image: "https://static.tildacdn.com/tild3835-3836-4435-b263-333564383066/____.png",
+    extraImages: ["https://static.tildacdn.com/tild3431-3164-4830-a532-353163353865/__.png", "https://static.tildacdn.com/tild3431-3164-4830-a532-353163353865/__.png"],
+    description: "A CROPPED JACKET WITH A FORM-FITTING CUT WITH VERY WIDE AND VOLUMINOUS SHOULDERS. THE ELASTIC ELONGATED SLEEVES AND BELT ARE MADE OF THE SAME MATERIAL. HIGH COLLAR, TWO HIDDEN POCKETS ON THE CHEST. THE MODEL IS FASTENED WITH A MATTE ZIPPER IN THE FRONT. THE INSULATED LINING ALLOWS YOU TO WEAR THE JACKET IN THE COLD SEASON. HIGH-QUALITY THICK NYLON",
+    sizes: ["choose I size (for 60-70 waist)", "choose II (for 70-80 waist)"]
+},
+{
+    id: 18,
+    name: "vicountess bordo pants",
+    price: 1015,
+    image: "https://static.tildacdn.com/tild3134-3963-4838-b336-316535393861/____-2.png",
+    extraImages: ["https://static.tildacdn.com/tild3536-3766-4763-b265-323064663237/_____-_1.png", "https://static.tildacdn.com/tild3166-3633-4661-a431-363733636136/____1-2.png"],
+    description: "THE TROUSERS ARE MADE OF CALFSKIN. THE UNIQUE FLARED CUT AT THE BOTTOM RETAINS ITS MAGNIFICENT SHAPE WHEN MOVING DUE TO THE SEWN FRAME",
+    sizes: ["(for 160-176 cm) choose I size for 80-85 belt girth 90-95 hips","(for 160-176 cm) choose II size for 85-90 belt girth 99-103 hips", "(for 160-176 cm) choose III size for 90-95 belt girth 103-107 hips", "(for 180-192 cm) choose IV size for 80-85 belt girth 90-95 hips", "(for 180-192 cm) choose V size for 85-90 belt girth 99-103 hips", "(for 180-192 cm) choose VI size for 90-95 belt girth 103-107 hips", "(for 194-200 cm) choose VII size for 80-85 belt girth 90-95 hips", "(for 194-200 cm) choose VIII size for 85-90 belt girth 99-103 hips", "(for 194-200 cm) choose IX size for 90-95 belt girth 103-107 hips"]
+},
+{
+    id: 19,
+    name: "nightmortan pants",
+    price: 950,
+    image: "https://static.tildacdn.com/tild6534-3838-4862-b838-393232323238/__.png",
+    extraImages: ["https://static.tildacdn.com/tild6461-3763-4332-b465-336166636630/___.png", "https://static.tildacdn.com/tild3232-3330-4363-a231-353563346564/___.png"],
+    description: "FLARED SILHOUETTE TROUSERS WITH A WIDE FLARED BOTTOM DECORATED WITH GRADIENT HAIR. POINTED KNEE PADS WITH SOFT LEATHER TRIM INSIDE. THE PANTS HAVE TWO DEEP POCKETS IN THE FRONT AND AN ELASTIC BAND AT THE WAIST.HIGH-QUALITY NATURAL CALFSKIN SUEDE.",
+    sizes: ["choose I size (for 165-180 cm)", "choose II size (for 180-200 cm)"]
+}
+    ];
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const productId = parseInt(urlParams.get('id'));
+    const product = products.find(p => p.id === productId);
+
+    if (!product) {
+        document.getElementById('productContainer').innerHTML = '<div style="text-align:center; padding:3rem;">DeathMerried - с мертвыми <a href="index.html" style="color:#c7b7ae;">Back to catalog</a></div>';
+    } else {
+        renderProductPage(product);
+    }
+
+    function renderProductPage(product) {
+        const container = document.getElementById('productContainer');
+        container.innerHTML = `
+            <div class="product-detail">
+                <div class="gallery">
+                    <img id="mainImage" class="main-image" src="${product.image}" alt="${product.name}">
+                    <div class="thumbnails" id="thumbnailsContainer"></div>
+                </div>
+                <div class="info">
+                    <h1 class="product-name">${product.name}</h1>
+                    <div class="product-price">$ ${product.price.toLocaleString()}</div>
+                    <div class="sizes" id="sizesContainer"></div>
+                    <div id="buyCardContainer" class="buy-card"></div>
+                    <div class="description">${product.description || 'Satn nothing write this'}</div>
+                </div>
+            </div>
+        `;
+
+        const thumbContainer = document.getElementById('thumbnailsContainer');
+        const mainImage = document.getElementById('mainImage');
+        const allImages = [product.image, ...(product.extraImages || [])];
+        const uniqueImages = [...new Map(allImages.map(img => [img, img])).values()];
+        uniqueImages.forEach(imgSrc => {
+            const thumb = document.createElement('img');
+            thumb.src = imgSrc;
+            thumb.classList.add('thumbnail');
+            thumb.addEventListener('click', () => {
+            mainImage.style.opacity = '0.5';
+            setTimeout(() => {
+        mainImage.src = imgSrc;
+        setTimeout(() => { mainImage.style.opacity = '1'; }, 20);
+    }, 100);
+});
+            thumbContainer.appendChild(thumb);
+        });
+
+        const sizesContainer = document.getElementById('sizesContainer');
+        const buyCardContainer = document.getElementById('buyCardContainer');
+        let selectedSize = null;
+
+        function renderBuyCard(size) {
+            buyCardContainer.innerHTML = `
+                <div class="mini-card">
+                    <img class="mini-card-img" src="${product.image}" alt="${product.name}">
+                    <div class="mini-card-info">
+                        <div class="mini-card-title">${product.name}</div>
+                        <div class="mini-card-size">size: ${size}</div>
+                        <div class="product-price" style="font-size:1.3rem;">$ ${product.price.toLocaleString()}</div>
+                    </div>
+                    <button class="buy-btn" data-size="${size}">BUY</button>
+                </div>
+            `;
+            buyCardContainer.classList.add('visible');
+            const buyBtn = buyCardContainer.querySelector('.buy-btn');
+            buyBtn.addEventListener('click', () => {
+                alert(`† Вас выбрала: ${product.name}, ${size}, тебе придется отдать $${product.price}. Можете не благодарить за то что позволили вам купить вещь! `);
+            });
+        }
+
+        product.sizes.forEach(size => {
+            const btn = document.createElement('button');
+            btn.textContent = size;
+            btn.classList.add('size-btn');
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                selectedSize = size;
+                renderBuyCard(selectedSize);
+            });
+            sizesContainer.appendChild(btn);
+        });
+    }
+</script>
+</body>
+</html>
